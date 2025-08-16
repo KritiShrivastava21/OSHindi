@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ओपनसेतु Beta Software Alert</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+ <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Hindi.png">
+
+  <style>
+    /* ========== NAVBAR + SIDEBAR STYLING ========== */
+    .top-menu {
+      display: flex;
+      justify-content: space-between; /* logo left, links right */
+      align-items: center;
+      background: #fff;
+      padding: 12px 40px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08); /* subtle shadow */
+    }
+    .top-menu .logo img {
+      height: 32px;
+      width: auto;
+      margin-right: 20px;
+    }
+    .menu-links {
+      display: flex;
+      align-items: center;
+    }
+    .menu-links a {
+      font-family: 'Inter', sans-serif;
+      color: #333;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .menu-links a:hover {
+      color: #007BFF;
+    }
+
+    /* Hamburger button */
+    .menu-toggle {
+      display: none;
+      font-size: 1.5em;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* Side menu */
+    .side-menu {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      right: 0;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      z-index: 2000;
+    }
+    .side-menu a {
+      display: block;
+      padding: 10px 20px;
+      color: #333;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+    .side-menu a:hover {
+      color: #007BFF;
+    }
+    .side-menu .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 2em;
+      text-decoration: none;
+      color: #333;
+    }
+
+    /* Side menu logo */
+    .side-logo {
+      text-align: left;
+      padding: 10px 20px;
+    }
+    .side-logo img {
+      height: 28px;
+      width: auto;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 768px) {
+      .menu-links a {
+        display: none;
+      }
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+<body class="page">
+
+  <!-- ========== TOP MENU ========== -->
+  <nav class="top-menu">
+    <!-- Logo (left corner) -->
+    <a href="index.html" class="logo">
+      <img src="Hindi.png" alt="OpenSetu Logo">
+    </a>
+
+    <!-- Links (right side) -->
+    <div class="menu-links">
+      <a href="index.html">होम</a>
+    <a href="about.html">हमारे बारे में</a>
+    <a href="beta.html">क़ानूनी</a>
+    <a href="documentation.html">डॉक्यूमेंटेशन</a>
+    <a href="domain.html">डोमेन सूची</a>
+    </div>
+
+    <button class="menu-toggle" onclick="openMenu()"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- ========== SIDE MENU ========== -->
+  <div id="sideMenu" class="side-menu">
+    <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">&times;</a>
+
+    <!-- Logo inside side bar header -->
+    <div class="side-logo">
+      <img src="Hindi.png" alt="Logo">
+    </div>
+
+    <a href="index.html">होम</a>
+    <a href="about.html">हमारे बारे में</a>
+    <a href="beta.html">क़ानूनी</a>
+    <a href="documentation.html">डॉक्यूमेंटेशन</a>
+    <a href="domain.html">डोमेन सूची</a>
+</div>
+  <script>
+function openMenu() {
+  document.getElementById("sideMenu").style.width = "250px"; // Adjust width as needed
+}
+
+function closeMenu() {
+  document.getElementById("sideMenu").style.width = "0";
+}
+</script>
+
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    .about-wrapper {
+      background-color: #F7F9FB;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .white-tilted-layer {
+      position: absolute;
+      top: 60px;
+      width: 100%;
+      height: 1600px;
+      background: white;
+      transform: skewY(-5deg);
+      z-index: 0;
+    }
+
+    .blue-shapes {
+      position: absolute;
+      top: -45px;
+      right: 0;
+      z-index: 1;
+      transform: skewY(-5deg);
+    }
+
+    .blue1, .blue2 {
+      height: 25px;
+      transform: skewX(-30deg);
+      position: absolute;
+    }
+
+    .blue1 {
+      background-color: #80E9FF;
+      top: 50px;
+      right: 10px;
+      z-index: 1;
+      width: 420px;
+    }
+
+    .blue2 {
+      background-color: #185ADB;
+      top: 70px;
+      right: 220px;
+      z-index: 2;
+      width: 120px;
+    }
+
+    .section {
+      position: relative;
+      max-width: 900px;
+      padding: 120px 24px 80px;
+      margin: auto;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #032E83;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: #032E83;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #425466;
+      margin-bottom: 16px;
+    }
+
+    a {
+      color: #185ADB;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="about-wrapper">
+    <div class="white-tilted-layer"></div>
+    <div class="blue-shapes">
+      <div class="blue1"></div>
+      <div class="blue2"></div>
+    </div>
+
+     <section class="section">
+      <h1>बीटा सॉफ़्टवेयर चेतावनी</h1>
+
+      <p>
+        ओपनसेतु वर्तमान में बीटा में है और एक प्रायोगिक पहल है। हम निर्बाध अनुभव के लिए प्रयासरत हैं, लेकिन कृपया सावधानी से आगे बढ़ें क्योंकि इसमें बग और अप्रत्याशित समस्याएँ आ सकती हैं।
+      </p>
+
+      <h2>महत्वपूर्ण लेन-देन के लिए पुराना इंटरनेट इस्तेमाल करें</h2>
+      <p>
+        वित्तीय लेन-देन, संवेदनशील व्यक्तिगत जानकारी, या अत्यंत महत्वपूर्ण सेवाओं के लिए, हम दृढ़ता से सलाह देते हैं कि फिलहाल पुराने इंटरनेट का ही उपयोग करें।
+      </p>
+
+      <h2>भाषा समर्थन विकसित हो रहा है</h2>
+      <p>
+        हमने विभिन्न भारतीय भाषाओं में डोमेन नामों के लिए सार्वजनिक रूप से उपलब्ध टूल और सर्वश्रेष्ठ प्रयास आधारित लिप्यंतरण का उपयोग किया है। यदि आपको कोई गलत वर्तनी या सुधार का सुझाव मिले, तो कृपया हमें लिखें। हम इसे बेहतर बनाने में आपके सहयोग का स्वागत करते हैं।
+      </p>
+
+      <h2>डोमेन नाम की लंबाई</h2>
+      <p>
+        हमने अंग्रेजी संक्षेप (acronyms) को क्षेत्रीय लिपियों में लिप्यंतरित किया है। लेकिन इससे डोमेन नाम बहुत लंबे हो जाते हैं, जिससे संक्षिप्त नाम का उद्देश्य खत्म हो जाता है।  
+        उदाहरण: क्या हमें “irctc.co.in” को आईआरसीटीसी.को.भ लिखना चाहिए या बस रेलटिकट.भ? यह एक बातचीत है जो हम आंतरिक रूप से कर रहे हैं, और आप हमारे साथ <a href="https://x.com/opensetu" target="_blank">X (@opensetu)</a> पर जुड़ सकते हैं।
+      </p>
+
+      <h2>खुला और फोर्क करने योग्य</h2>
+      <p>
+        ओपनसेतु पूरी तरह ओपन-सोर्स है। कोई भी अपना DNS-over-HTTPS (DOH) सर्वर चला सकता है या इस इकोसिस्टम में योगदान दे सकता है। अधिक जानकारी के लिए हमारा <a href="documentation.html">दस्तावेज़</a> देखें।
+      </p>
+
+      <h2>न ट्रैकिंग। न निगरानी। न कमाई।</h2>
+      <p>
+        हम किसी भी उपयोगकर्ता डेटा को लॉग, ट्रैक, संग्रहीत, बेच या व्यावसायिक रूप से उपयोग नहीं करते हैं। भविष्य में यदि नियम बदलते हैं, तो हम पारदर्शी तरीके से अनुकूलन करेंगे और पहले से उपयोगकर्ताओं को सूचित करेंगे।
+      </p>
+
+      <h2>सेवा सुझाएँ</h2>
+<p>
+  यदि आप कोई ब्रांड, सरकारी विभाग या प्लेटफ़ॉर्म मालिक हैं और चाहते हैं कि आपकी साइट "देश का इंटरनेट" पर सूचीबद्ध हो, तो कृपया यह 
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfInWB5rCR5sAskGaMuSQJynYYUP-pf2RP2_o4a0kN6MxoeBQ/viewform?usp=sharing&ouid=115853053181614180309" class="highlight" target="_blank">फ़ॉर्म</a> भरें।
+</p>
+
+      <h2>टेकडाउन अनुरोध</h2>
+      <p>
+        हमें उम्मीद है कि आप क्षेत्रीय रीडायरेक्ट्स से मिलने वाले अतिरिक्त ट्रैफ़िक की सराहना करेंगे। लेकिन यदि आप किसी विशेष लिंक को हटवाना चाहते हैं, तो कृपया हमें <a href="mailto:legal@opensetu.in">legal@opensetu.in</a> पर ईमेल करें और हम तुरंत कार्रवाई करेंगे।
+      </p>
+
+      <h2>अनुपालन और सम्मान</h2>
+      <p>
+        हम बौद्धिक संपदा अधिकार, ब्रांड पहचान और भारत सरकार के सभी लागू नियमों का गहरा सम्मान करते हैं। कोई भी गलती अनजाने में हुई होगी और हम इसे शीघ्र ठीक करने के लिए तैयार हैं।
+      </p>
+
+      <h2>एक छोटे दल द्वारा निर्मित</h2>
+      <p>
+        ओपनसेतु चार लोगों की एक छोटी, जुनूनी टीम द्वारा बनाया गया है, जो कोड, समुदाय और नींद — तीनों को संभाल रही है। हम बूटस्ट्रैप्ड हैं, संसाधन सीमित हैं, लेकिन हमारी परवाह गहरी है। यदि आपको कोई समस्या मिले, तो कृपया नरमी बरतें, हम जल्द से जल्द उसे ठीक करने की कोशिश करेंगे।
+      </p>
+
+    </section>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ओपनसेतु</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Hindi.png">
+
+  <style>
+    /* ========== NAVBAR + SIDEBAR STYLING ========== */
+    .top-menu {
+      display: flex;
+      justify-content: space-between; /* logo left, links right */
+      align-items: center;
+      background: #fff;
+      padding: 12px 40px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08); /* subtle shadow */
+    }
+    .top-menu .logo img {
+      height: 32px;
+      width: auto;
+      margin-right: 20px;
+    }
+    .menu-links {
+      display: flex;
+      align-items: center;
+    }
+    .menu-links a {
+      font-family: 'Inter', sans-serif;
+      color: #333;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .menu-links a:hover {
+      color: #007BFF;
+    }
+
+    /* Hamburger button */
+    .menu-toggle {
+      display: none;
+      font-size: 1.5em;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* Side menu */
+    .side-menu {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      right: 0;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      z-index: 2000;
+    }
+    .side-menu a {
+      display: block;
+      padding: 10px 20px;
+      color: #333;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+    .side-menu a:hover {
+      color: #007BFF;
+    }
+    .side-menu .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 2em;
+      text-decoration: none;
+      color: #333;
+    }
+
+    /* Side menu logo */
+    .side-logo {
+      text-align: left;
+      padding: 10px 20px;
+    }
+    .side-logo img {
+      height: 28px;
+      width: auto;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 768px) {
+      .menu-links a {
+        display: none;
+      }
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+<body class="page">
+
+  <!-- ========== TOP MENU ========== -->
+  <nav class="top-menu">
+    <!-- Logo (left corner) -->
+    <a href="index.html" class="logo">
+      <img src="Hindi.png" alt="OpenSetu Logo">
+    </a>
+
+    <!-- Links (right side) -->
+    <div class="menu-links">
+      <a href="index.html">होम</a>
+    <a href="about.html">हमारे बारे में</a>
+    <a href="beta.html">क़ानूनी</a>
+    <a href="documentation.html">डॉक्यूमेंटेशन</a>
+    <a href="domain.html">डोमेन सूची</a>
+    </div>
+
+    <button class="menu-toggle" onclick="openMenu()"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- ========== SIDE MENU ========== -->
+  <div id="sideMenu" class="side-menu">
+    <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">&times;</a>
+
+    <!-- Logo inside side bar header -->
+    <div class="side-logo">
+      <img src="Hindi.png" alt="Logo">
+    </div>
+
+    <a href="index.html">होम</a>
+    <a href="about.html">हमारे बारे में</a>
+    <a href="beta.html">क़ानूनी</a>
+    <a href="documentation.html">डॉक्यूमेंटेशन</a>
+    <a href="domain.html">डोमेन सूची</a>
+  </div>
+
+  <div class="tilted-bg"></div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-title">150 करोड़ आवाज,<br>
+        23 भाषा, <br>
+        एकजुट एक
+        इंटरनेट पर।
+      </h1>
+      <p class="hero-lead">
+  ओपनसेतु आपको अपनी मातृभाषा में इंटरनेट एक्सेस करने देता है। किसी ऐप की ज़रूरत नहीं।
+  बस अपने ब्राउज़र सेटिंग बदलें, और वेब आपकी भाषा में बोलेगा।
+  <br><br>यह वह इंफ्रास्ट्रक्चर है जो आपको भाषा-विशिष्ट वेब संस्करणों से जोड़ता है।
+  <br><br>ओपनसेतु का इस्तेमाल शुरू करें:
+</p>
+
+<div class="link-box">
+  <span id="opensetu-link">https://pranam.opensetu.in</span>
+  <button id="copy-btn" title="लिंक कॉपी करें">
+    <i class="fa-solid fa-copy"></i>
+  </button>
+</div>
+
+<script>
+  document.getElementById("copy-btn").addEventListener("click", function() {
+    const text = document.getElementById("opensetu-link").innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      alert("लिंक कॉपी हो गया!");
+    });
+  });
+</script>
+
+
+     <button class="btn-primary" onclick="scrollToVideo()">देखें यह कैसे काम करता है →</button>
+</div>
+
+    <div class="hero-image">
+      <img src="img1.png" alt="वर्णनात्मक चित्र" />
+    </div>
+  </section>
+
+  <script>
+    // कॉपी बटन
+    document.getElementById("copy-btn").addEventListener("click", function () {
+      const linkText = document.getElementById("opensetu-link").textContent;
+      navigator.clipboard.writeText(linkText).then(() => {
+        alert("लिंक क्लिपबोर्ड में कॉपी हो गया!");
+      }).catch(err => {
+        console.error("कॉपी करने में असफल: ", err);
+      });
+    });
+
+    // साइड मेनू फंक्शन
+    function openMenu() {
+      document.getElementById("sideMenu").style.width = "250px";
+    }
+    function closeMenu() {
+      document.getElementById("sideMenu").style.width = "0";
+    }
+  </script>
+
+<section class="info-section"> 
+  <div class="info-wrapper">
+    <div class="text-block">
+      <h2 class="section-title">ओपनसेतु क्या करता है?</h2>
+      <p>ओपनसेतु एक DNS रेज़ॉल्वर है जो आपको सार्वजनिक सेवाओं और सरकारी यूटिलिटीज़ तक आपकी मातृभाषा में पहुँचने देता है। बस अपने डोमेन का नाम अपनी भाषा में टाइप करें और यह आपको उस साइट के भाषा संस्करण पर रीडायरेक्ट करेगा।</p>
+      <p>
+  <strong>उदाहरण के लिए,</strong> अगर आप हिंदी बोलते हैं, तो आप pmkisan.gov.in को बस टाइप करके खोल सकते हैं 
+  <span class="highlight">पीएमकिसान.गव.भ</span> 
+  देवनागरी में। <br>
+  समर्थित डोमेनों की पूरी सूची आप यहाँ देख सकते हैं 
+  <a href="domain.html">डोमेन सूची</a>
+</p>
+
+      <p class="small"><strong>अस्वीकरण:</strong> 
+        फिलहाल, ओपनसेतु सिर्फ़ उन वेबसाइटों पर रीडायरेक्ट करता है जो URL के माध्यम से भाषा संस्करण सपोर्ट करती हैं। अगर कोई वेबसाइट भाषा बदलने के लिए JavaScript या कुकीज़ का उपयोग करती है, तो उपयोगकर्ताओं को उस साइट के भाषा चयनकर्ता से मैन्युअली भाषा बदलनी होगी।</p>
+ </div>
+    <div class="image-block">
+      <img src="img2.png" alt="ओपनसेतु उदाहरण" class="info-image">
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="info-wrapper">
+    <div class="text-block">
+      <h2 class="section-title">अनुवादक नहीं,<br>
+        ओपनसेतु है<br>
+        नए इंटरनेट का पुल।</h2>
+      <p>यह है भारत का अपना इंटरनेट:</p>
+      <ul class="feature-list">
+        <li>आपकी भाषा डिफ़ॉल्ट है, अपवाद नहीं।</li><br>
+        <li>पुराना इंटरनेट पहले जैसा ही चलता है।</li><br>
+        <li>अब अपनी मातृलिपि में वेबसाइट एक्सेस करें।</li><br>
+        <li>हर नागरिक को डिजिटल सार्वजनिक सेवाओं की पहुँच।</li><br>
+      </ul>
+    </div>
+    <div class="image-block">
+      <img src="img3.png" alt="नए इंटरनेट का पुल" class="info-image">
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="info-wrapper">
+    <div class="text-block">
+      <p>आज, ओपनसेतु पर, आप पहले से ही सभी प्रमुख सार्वजनिक सेवाओं जैसे आधार, डिजीलॉकर, UPI, हेल्थ ID, राशन, पीएम किसान, रोजगार सेवाएँ और अन्य सब कुछ एक्सेस कर सकते हैं।</p>
+      <p>हम सार्वजनिक इंफ्रास्ट्रक्चर से शुरुआत कर रहे हैं, हम सरकारों, स्टार्टअप्स और निजी प्लेटफार्मों के साथ काम करेंगे ताकि पूरे डिजिटल विश्व को भाषाई भारत तक लाया जा सके।</p>
+    </div>
+    <div class="image-block">
+      <img src="img4.png" alt="तैयार चित्र" class="info-image">
+    </div>
+  </div>
+</section>
+
+
+<section id="how-to-get-started" class="last info-section">
+  <div class="container center-content">
+    <h2 class="section-title">शुरू कैसे करें</h2>
+    <p>एक बदलाव। एक नया इंटरनेट।</p>
+
+    <div class="video-wrapper">
+      <video id="get-started-video" src="your-video.mp4" controls></video>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <!-- ग्रेडिएंट ट्रेपेज़ियम लेयर -->
+  <div class="cta-gradient-layer"></div>
+
+  <!-- मुख्य सामग्री -->
+<div class="cta-inner">
+  <h2>यह तो बस शुरुआत है</h2>
+  <div class="cta-grid">
+    <div>
+      <h3>सार्वजनिक सेवाएँ</h3>
+      <p class="cta-desc">आधार, डिजीलॉकर, UPI, गूगल,
+        <br>एक्स, BTC</p>
+    </div>
+    <div>
+      <h3>डिजिटल नागरिकता</h3>
+      <p class="cta-desc">मातृभाषा में आधारित सत्यापन योग्य डिजिटल पहचान।</p>
+    </div>
+    <div>
+      <h3>स्थानीय पहचान</h3>
+      <p class="cta-desc">मातृभाषा में डोमेन नाम और व्यक्तिगत ईमेल आईडी।</p>
+    </div>
+    <div>
+      <h3>इस पर निर्माण करें</h3>
+      <p class="cta-desc">अपना खुद का DOH रेज़ॉल्वर या
+        <br>भारत के इंटरनेट पर सेवाएँ बनाएँ</p>
+    </div>
+    <div>
+      <h3>डिजिटल स्वदेशी</h3>
+      <p class="cta-desc">ऐप्स, प्लेटफ़ॉर्म और
+        <br>सेवाएँ जो भारत के लिए बनी हैं।</p>
+    </div>
+    <div>
+      <h3>Web3 इंटीग्रेशन</h3>
+      <p class="cta-desc">वैश्विक Web3 इंफ्रास्ट्रक्चर जैसे .eth और IPFS से इंटीग्रेट करें।</p>
+    </div>
+  </div>
+</div>
+
+</section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>ओपनसेतु</h3>
+        <ul><li><a href="about.html" class="hover:underline">हमारे बारे में</a></li>
+          <li><a href="privacy.html" class="hover:underline">गोपनीयता नीति</a>
+</ul>
+      </div>
+      <div>
+        <h3>पेज लिंक</h3>
+        <ul><li><a href="domain.html" class="hover:underline">डोमेन सूची</a></li>
+          <li><a href="documentation.html" class="hover:underline">डॉक्यूमेंटेशन</a></li>
+        <li><a href="beta.html" class="hover:underline">बीटा सॉफ़्टवेयर अलर्ट</a></li></ul>
+      </div>
+      <div>
+        <h3>संपर्क</h3>
+        <ul><li><a href="#">फ़ेसबुक</a></li>
+          <li><a href="#">लिंक्डइन</a></li>
+          <li><a href="#">एक्स (ट्विटर)</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-copy">© 2025 अगामिन। सर्वाधिकार सुरक्षित।</div>
+  </footer>
+
+</body>
+
+<script>
+function scrollToVideo() {
+  const section = document.getElementById('how-to-get-started');
+  section.scrollIntoView({ behavior: 'smooth' });
+
+  const video = document.getElementById('get-started-video');
+  video.play();
+}
+</script>
+
+</html>

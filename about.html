@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ओपनसेतु - हमारे बारे में</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    /* मेनू बार स्टाइलिंग */
+    .top-menu {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      background: #f8f9fa;
+      padding: 12px 40px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .top-menu a {
+      font-family: 'Inter', sans-serif;
+      color: #333;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .top-menu a:hover {
+      color: #007BFF;
+    }
+
+    /* हैमबर्गर बटन */
+    .menu-toggle {
+      display: none;
+      font-size: 1.5em;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* साइड मेनू */
+    .side-menu {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      right: 0;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      z-index: 2000;
+    }
+    .side-menu a {
+      display: block;
+      padding: 10px 20px;
+      color: #333;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+    .side-menu a:hover {
+      color: #007BFF;
+    }
+    .side-menu .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 2em;
+      text-decoration: none;
+      color: #333;
+    }
+
+    /* रेस्पॉन्सिव नियम */
+    @media (max-width: 768px) {
+      .top-menu a {
+        display: none;
+      }
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+<body class="page">
+
+  <!-- टॉप मेनू -->
+  <nav class="top-menu">
+    <a href="index.html">होम</a>
+    <a href="about.html">हमारे बारे में</a>
+    <a href="beta.html">क़ानूनी</a>
+    <a href="documentation.html">डॉक्यूमेंटेशन</a>
+    <a href="domain.html">डोमेन सूची</a>
+    <button class="menu-toggle" onclick="openMenu()"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- साइड मेनू -->
+  <div id="sideMenu" class="side-menu">
+    <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">&times;</a>
+    <a href="index.html">होम</a>
+    <a href="about.html">हमारे बारे में</a>
+    <a href="beta.html">क़ानूनी</a>
+    <a href="documentation.html">डॉक्यूमेंटेशन</a>
+    <a href="domain.html">डोमेन सूची</a>
+  </div>
+
+  <script>
+function openMenu() {
+  document.getElementById("sideMenu").style.width = "250px";
+}
+function closeMenu() {
+  document.getElementById("sideMenu").style.width = "0";
+}
+</script>
+
+  <style>
+    :root {
+      --max-width: 1200px;
+      --gutter: 24px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: #1F2937;
+      background: #fff;
+    }
+    .about-wrapper {
+      background-color: #F7F9FB;
+      position: relative;
+      overflow: hidden;
+    }
+    .white-tilted-layer {
+      position: absolute; top: 60px;
+      width: 100%; height: 1300px;
+      background: white;
+      transform: skewY(-5deg);
+      z-index: 0;
+    }
+    .blue-shapes {
+      position: absolute; top: -45px; right: 0;
+      z-index: 1; transform: skewY(-5deg);
+    }
+    .blue1, .blue2 { position: absolute; transform: skewX(-30deg); }
+    .blue1 {
+      background-color: #80E9FF;
+      width: 35vw; max-width: 420px;
+      height: 25px; top: 50px; right: 10px;
+      z-index: 1;
+    }
+    .blue2 {
+      background-color: #185ADB;
+      width: 10vw; max-width: 120px;
+      height: 25px; top: 70px; right: 200px;
+      z-index: 2;
+    }
+    .section {
+      position: relative;
+      max-width: var(--max-width);
+      padding: 8rem var(--gutter) 4rem;
+      margin: 0 auto;
+      z-index: 2;
+    }
+    .about-heading {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #032E83;
+      margin: 0 0 1.5rem;
+      text-align: left;
+    }
+    .top-container {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      margin-bottom: 4rem;
+    }
+    .top-text {
+      flex: 1 1 320px;
+      max-width: 500px;
+      text-align: left;
+    }
+    .top-text .highlight {
+      color: #0A55A7;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .top-text h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0.5rem 0 1.5rem;
+      color: #032E83;
+    }
+    .top-text p {
+      color: #425466;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .top-image {
+      flex: 0 1 320px;
+      max-width: 320px;
+    }
+    .top-image img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      background: #fff;
+      padding: 2rem;
+      box-shadow: 0 20px 90px rgba(0,0,0,0.12);
+      border-radius: 15px;
+      justify-items: center;
+    }
+    
+    .grid-box {
+      background: #F5F7FA;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: 100%;
+    }
+    .grid-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+    .grid-box h3 {
+      font-size: 1.2rem;
+      color: #032E83;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .grid-box p {
+      color: #425466;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <section class="about-wrapper">
+    <div class="white-tilted-layer"></div>
+    <div class="blue-shapes">
+      <div class="blue1"></div>
+      <div class="blue2"></div>
+    </div>
+
+    <div class="section">
+      <div class="top-container">
+        <div class="top-text">
+          <h1 class="about-heading">हमारे बारे में</h1>
+
+          <h2>ओपनसेतु है भारत के अपने इंटरनेट का पुल।</h2>
+          <p>हम हर भारतीय को उसकी मातृभाषा में वेब तक पहुँचने में सक्षम बनाते हैं — बिना अंग्रेज़ी, बिना नए ऐप, बिना किसी गेटकीपर के।</p>
+          <p>एक स्वतंत्र, विकेन्द्रीकृत और समावेशी इंटरनेट की दृष्टि से जन्मा, ओपनसेतु उपयोगकर्ताओं को बस अपनी DNS सेटिंग बदलकर Handshake द्वारा संचालित और भारत में निहित बहुभाषी वेब को अनलॉक करने देता है। यह आपका इंटरनेट है — जहाँ डोमेन नाम विदेशी लिपियों या केंद्रीकृत नियंत्रण में नहीं, बल्कि आपकी अपनी भाषा में होते हैं, और आपके स्वामित्व में।</p>
+          <p>हम इंटरनेट को एकाधिकारियों से वापस ले रहे हैं और इसे लोगों को लौटा रहे हैं — एक नाम, एक भाषा, एक पहचान एक समय में।</p>
+        </div>
+        <div class="top-image">
+          <img src="img5.png" alt="हमारे बारे में चित्र">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="grid-box">
+          <h3>निर्माताओं के लिए</h3>
+          <p>ओपनसेतु नवाचार के लिए एक खेल का मैदान है। डेवलपर्स जो स्थानीय भाषाओं में ऐप बना रहे हैं से लेकर स्टार्टअप जो डिजिटल पहचान को नए सिरे से सोच रहे हैं — भारत के पास अब एक विकेन्द्रीकृत नींव है जिसे आकार दिया जा सकता है। स्थानीय भाषा डोमेन नाम, बहुभाषी लॉगिन और एक खुला DNS — इन सबके साथ आप ऐसी सेवाएँ बना सकते हैं जो सीधे 1.4 अरब आवाज़ों से उनकी अपनी भाषा में बात करें।</p>
+        </div>
+        <div class="grid-box">
+          <h3>निवेशकों के लिए</h3>
+          <p>भारत खुले इंटरनेट पर मानवता का सबसे बड़ा हिस्सा है। ओपनसेतु सिर्फ़ इंफ्रास्ट्रक्चर नहीं, यह इंफ्रा-पावर है। हम भाषा की बाधा हटाकर और डिजिटल स्वामित्व व्यक्तियों को लौटाकर अगले अरब उपयोगकर्ताओं को अनलॉक कर रहे हैं। यह पारिस्थितिकी तंत्र OS और ब्राउज़र जैसी इंफ्राटेक से लेकर डिजिटल पहचान, भुगतान, वाणिज्य और संचार जैसी सेवाओं तक हर चीज़ को नया रूप देगा — सब भारत की अपनी सबसे बुनियादी परत पर: अपना इंटरनेट। इस पर रेल और निर्माता में निवेश करें, और आप डिजिटल भारत के भविष्य में निवेश करते हैं।</p>
+        </div>
+        <div class="grid-box">
+          <h3>सरकारों के लिए</h3>
+          <p>डिजिटल सार्वजनिक वस्तुओं को डिजिटल सार्वजनिक अवसंरचना की आवश्यकता है। ओपनसेतु को पारदर्शिता, समावेशन और संप्रभुता के मूल सिद्धांतों पर बनाया गया है। हम इंडिया स्टैक की दृष्टि के साथ चलते हैं और हर नागरिक को उसकी मातृभाषा में डिजिटल सेवाओं तक पहुँच प्रदान करते हैं। ग्रामीण पहुँच से लेकर राष्ट्रीय स्तर तक, ओपनसेतु सरकारों को पूर्ण-स्टैक डिजिटल समावेशन के लिए एक सुरक्षित, संप्रभु मार्ग देता है।<br>
+          भारत को वैश्विक इंटरनेट से पकड़ने की ज़रूरत नहीं है। ओपनसेतु के साथ, हम अपनी भाषा में, अपने तरीक़े से आगे बढ़ते हैं।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
